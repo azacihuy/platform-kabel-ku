@@ -1,9 +1,14 @@
-/* KABEL-KU — Backend chatbot (Netlify Function - Google Gemini + Auto-Fallback)
+/* KABEL-KU — Backend chatbot (Netlify Function - Google Gemini)
    Endpoint : POST /.netlify/functions/chat   body: { messages: [{role, content}, ...] }
    Env vars : GEMINI_API_KEY (wajib), GEMINI_MODEL (opsional), ALLOWED_ORIGIN (opsional)
    API key hanya dibaca di sini (server); tidak pernah dikirim ke browser. */
 const MATERI = require('./materi.js');
 
+// Urutan model yang dicoba. Jika satu gagal (ditolak / kena limit / error), otomatis lanjut ke berikutnya.
+// GEMINI_MODEL (opsional) = model yang dicoba paling dulu. Boleh beberapa, pisahkan dengan koma.
+const DEFAULT_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite'];
+const MODELS = [...new Set([...(process.env.GEMINI_MODEL || '').split(',').map((x) => x.trim()).filter(Boolean), ...DEFAULT_MODELS])];
+const BUDGET_MS = 8500; // Netlify memutus fungsi di 10 detik, jadi kita berhenti sebelum itu dan balas rapi
 const MAX_MSGS = 10, MAX_CHARS = 800;
 const hits = new Map(); // pembatas laju sederhana per IP (best effort)
 
@@ -67,39 +72,40 @@ exports.handler = async (event) => {
     }
   }
 
-  // Daftar model berurutan: model pilihan env var -> cadangan otomatis
-  const models = [
-    process.env.GEMINI_MODEL,
-    'gemini-2.5-flash',
-    'gemini-2.0-flash',
-    'gemini-2.0-flash-lite',
-  ].filter((v, i, arr) => v && arr.indexOf(v) === i);
-
-  try {
-    for (const modelName of models) {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`, {
+  const started = Date.now();
+  const tried = [];
+  for (const model of MODELS) {
+    const left = BUDGET_MS - (Date.now() - started);
+    if (left < 1500) break;
+    const ac = new AbortController();
+    const timer = setTimeout(() => ac.abort(), Math.min(left, 5000)); // maks 5 dtk per model agar fallback sempat jalan
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': apiKey,
-        },
+        signal: ac.signal,
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: SYSTEM }] },
           contents,
-          generationConfig: { maxOutputTokens: 900 },
+          generationConfig: { maxOutputTokens: 2048 },
         }),
       });
-      if (res.ok) {
-        const data = await res.json();
-        const parts = data?.candidates?.[0]?.content?.parts || [];
-        const text = parts.map((p) => p.text || '').join('\n').trim();
-        return reply(200, { reply: text || 'Maaf, aku belum bisa menjawab itu.' }, cors);
+      if (!res.ok) {
+        const t = (await res.text()).slice(0, 300);
+        console.error('Gemini API', model, res.status, t);
+        tried.push(`${model}:${res.status}`);
+        continue; // coba model berikutnya
       }
-      console.error('Gemini API', modelName, res.status, (await res.text()).slice(0, 300));
-    }
-    return reply(502, { error: 'Asisten sedang tidak dapat dihubungi. Coba lagi nanti.' }, cors);
-  } catch (e) {
-    console.error('chat error', e);
-    return reply(500, { error: 'Terjadi kesalahan pada server.' }, cors);
+      const data = await res.json();
+      const parts = data?.candidates?.[0]?.content?.parts || [];
+      const text = parts.map((p) => p.text || '').join('\n').trim();
+      if (!text) { console.error('Gemini kosong', model, data?.candidates?.[0]?.finishReason, data?.promptFeedback?.blockReason); tried.push(`${model}:kosong`); continue; }
+      return reply(200, { reply: text, model }, cors);
+    } catch (e) {
+      console.error('chat error', model, e && e.name, e && e.message);
+      tried.push(`${model}:${e && e.name === 'AbortError' ? 'timeout' : 'jaringan'}`);
+    } finally { clearTimeout(timer); }
   }
+  console.error('Semua model gagal:', tried.join(', '));
+  return reply(502, { error: 'Asisten sedang sibuk. Coba kirim ulang beberapa detik lagi.', detail: tried.join(', ') }, cors);
 };
