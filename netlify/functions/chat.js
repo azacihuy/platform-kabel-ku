@@ -1,10 +1,10 @@
-/* KABEL-KU — Backend chatbot (Netlify Function)
+/* KABEL-KU — Backend chatbot (Netlify Function - Google Gemini)
    Endpoint : POST /.netlify/functions/chat   body: { messages: [{role, content}, ...] }
-   Env vars : ANTHROPIC_API_KEY (wajib), ANTHROPIC_MODEL (opsional), ALLOWED_ORIGIN (opsional)
+   Env vars : GEMINI_API_KEY (wajib), GEMINI_MODEL (opsional), ALLOWED_ORIGIN (opsional)
    API key hanya dibaca di sini (server); tidak pernah dikirim ke browser. */
 const MATERI = require('./materi.js');
 
-const MODEL = process.env.ANTHROPIC_MODEL || 'claude-haiku-5-5';
+const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 const MAX_MSGS = 10, MAX_CHARS = 800;
 const hits = new Map(); // pembatas laju sederhana per IP (best effort)
 
@@ -36,7 +36,7 @@ exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') return reply(405, { error: 'Metode tidak diizinkan.' }, cors);
   if (allowed && event.headers.origin && event.headers.origin !== allowed) return reply(403, { error: 'Asal permintaan tidak diizinkan.' }, cors);
 
-  const apiKey = process.env.ANTHROPIC_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return reply(503, { error: 'Chatbot belum dikonfigurasi oleh guru.' }, cors);
 
   const ip = (event.headers['x-nf-client-connection-ip'] || event.headers['x-forwarded-for'] || 'x').split(',')[0].trim();
@@ -57,18 +57,37 @@ exports.handler = async (event) => {
   while (messages.length && messages[0].role !== 'user') messages.shift();
   if (!messages.length || messages[messages.length - 1].role !== 'user') return reply(400, { error: 'Pertanyaan kosong.' }, cors);
 
+  // Konversi format pesan ke struktur Gemini API (user / model)
+  const contents = [];
+  for (const m of messages) {
+    const role = m.role === 'assistant' ? 'model' : 'user';
+    if (contents.length && contents[contents.length - 1].role === role) {
+      contents[contents.length - 1].parts[0].text += '\n' + m.content;
+    } else {
+      contents.push({ role, parts: [{ text: m.content }] });
+    }
+  }
+
   try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model: MODEL, max_tokens: 900, system: SYSTEM, messages }),
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey,
+      },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: SYSTEM }] },
+        contents,
+        generationConfig: { maxOutputTokens: 900 },
+      }),
     });
     if (!res.ok) {
-      console.error('Anthropic API', res.status, (await res.text()).slice(0, 300));
+      console.error('Gemini API', res.status, (await res.text()).slice(0, 300));
       return reply(502, { error: 'Asisten sedang tidak dapat dihubungi. Coba lagi nanti.' }, cors);
     }
     const data = await res.json();
-    const text = (data.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('\n').trim();
+    const parts = data?.candidates?.[0]?.content?.parts || [];
+    const text = parts.map((p) => p.text || '').join('\n').trim();
     return reply(200, { reply: text || 'Maaf, aku belum bisa menjawab itu.' }, cors);
   } catch (e) {
     console.error('chat error', e);
