@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KABEL-KU — Media Pembelajaran Dasar-Dasar Elektronika Kelas X SMK</title>
+  <meta name="description" content="KABEL-KU (Kumpulan Akses Belajar Elektro dan Listrik Ku): media pembelajaran interaktif Dasar-Dasar Elektronika untuk Kelas X SMK Jurusan Teknik Elektronika." />
+  <meta name="theme-color" content="#1a5ff5" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef6ff', 100: '#d9ebff', 200: '#bcdcff', 300: '#8ec6ff', 400: '#59a5ff',
+              500: '#2f80ff', 600: '#1a5ff5', 700: '#134ae1', 800: '#163cb6', 900: '#18378f',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <style>.katex{font-size:1.08em}.formula-box .katex{color:#fff;font-size:1.15em}.katex-display{margin:.4em 0}</style>
+</head>
+<body class="bg-slate-50 text-slate-700 antialiased min-h-screen flex flex-col">
+  <a href="#app" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-white px-3 py-2 rounded-lg shadow">Lewati ke konten</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-4">
+      <a href="#beranda" class="js-brand flex items-center gap-2.5 shrink-0" aria-label="KABEL-KU Beranda">
+        <span class="grid place-items-center w-9 h-9 rounded-xl bg-brand-600 text-white">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l2-5 3 10 3-10 3 10 2-5h3"/></svg>
+        </span>
+        <span class="leading-tight">
+          <span class="block font-extrabold tracking-tight text-slate-900">KABEL-KU</span>
+          <span class="block text-[11px] text-slate-500 font-medium">Dasar-Dasar Elektronika</span>
+        </span>
+      </a>
+
+      <nav id="mainNav" class="js-nav hidden xl:flex items-center gap-0.5 mx-auto" aria-label="Menu utama"></nav>
+
+      <div class="js-nav ml-auto xl:ml-0 flex items-center gap-2">
+        <div id="studentChip"></div>
+        <button id="menuBtn" type="button" class="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+
+      <div class="quiz-lock-bar ml-auto items-center gap-2 rounded-full bg-amber-50 border border-amber-200 text-amber-800 px-3 py-1.5 text-xs sm:text-sm font-semibold">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        Mode Kuis — menu dikunci
+      </div>
+    </div>
+    <div id="mobileNav" class="js-nav xl:hidden hidden border-t border-slate-200 bg-white">
+      <nav id="mobileNavList" class="max-w-7xl mx-auto px-4 sm:px-6 py-3 grid sm:grid-cols-2 gap-1" aria-label="Menu utama seluler"></nav>
+    </div>
+  </header>
+
+  <main id="app" class="flex-1">
+
+    <!-- ================= BERANDA ================= -->
+    <section data-page="beranda" class="page hidden">
+      <div class="circuit-grid border-b border-slate-200 bg-gradient-to-b from-white to-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16 grid lg:grid-cols-[1.1fr_1fr] gap-10 items-center">
+          <div>
+            <span class="inline-flex items-center gap-2 rounded-full bg-brand-50 border border-brand-100 text-brand-700 px-3 py-1 text-xs font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span> Media Pembelajaran Kelas X SMK
+            </span>
+            <h1 class="mt-5 text-5xl sm:text-6xl font-extrabold tracking-tight text-slate-900">KABEL<span class="text-brand-600">-KU</span></h1>
+            <p class="mt-3 text-lg sm:text-xl font-semibold text-slate-700 max-w-xl">Kumpulan Akses Belajar Elektro dan Listrik Ku — Kelas X SMK Jurusan Teknik Elektro</p>
+            <p class="mt-4 text-slate-600 max-w-xl leading-relaxed">Pelajari komponen elektronika, rangkaian listrik, pengukuran dengan multimeter, dan K3 bengkel secara interaktif. Tandai materi yang sudah kamu pahami, kerjakan kuis evaluasi, lalu lanjutkan dengan LKPD bersama kelompokmu.</p>
+            <dl class="mt-8 grid grid-cols-3 max-w-md gap-3">
+              <div class="rounded-xl bg-white border border-slate-200 p-3"><dt class="text-xs text-slate-500">Komponen</dt><dd class="text-2xl font-bold text-slate-900">5</dd></div>
+              <div class="rounded-xl bg-white border border-slate-200 p-3"><dt class="text-xs text-slate-500">Kartu Materi</dt><dd class="text-2xl font-bold text-slate-900" id="statCards">17</dd></div>
+              <div class="rounded-xl bg-white border border-slate-200 p-3"><dt class="text-xs text-slate-500">Soal HOTS</dt><dd class="text-2xl font-bold text-slate-900">10</dd></div>
+            </dl>
+          </div>
+          <div id="identityPanel"></div>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 grid lg:grid-cols-2 gap-6">
+        <article class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8">
+          <p class="text-xs font-semibold uppercase tracking-wider text-brand-600">Panduan</p>
+          <h2 class="mt-1 text-2xl font-bold text-slate-900">Cara Menggunakan KABEL-KU</h2>
+          <ol class="mt-5 space-y-4 text-sm">
+            <li class="flex gap-4"><span class="shrink-0 grid place-items-center w-8 h-8 rounded-lg bg-brand-50 text-brand-700 font-bold text-sm">1</span><p class="leading-relaxed text-slate-600"><strong class="text-slate-900">Isi identitas.</strong> Masukkan Nama Lengkap, Kelas, dan Nomor Absen pada form di atas. Semua materi baru terbuka setelah identitas diisi.</p></li>
+            <li class="flex gap-4"><span class="shrink-0 grid place-items-center w-8 h-8 rounded-lg bg-brand-50 text-brand-700 font-bold text-sm">2</span><p class="leading-relaxed text-slate-600"><strong class="text-slate-900">Pelajari Komponen.</strong> Klik kartu untuk membaliknya dan membaca fungsi, prinsip kerja, serta spesifikasi. Tekan <em>Tandai Sudah Paham</em> pada setiap kartu untuk menambah progres belajar.</p></li>
+            <li class="flex gap-4"><span class="shrink-0 grid place-items-center w-8 h-8 rounded-lg bg-brand-50 text-brand-700 font-bold text-sm">3</span><p class="leading-relaxed text-slate-600"><strong class="text-slate-900">Lanjutkan materi lain.</strong> Gunakan kalkulator Hukum Ohm dan kalkulator Resistor, tonton video tutorial di halaman Pengukuran, dan baca aturan K3 bengkel.</p></li>
+            <li class="flex gap-4"><span class="shrink-0 grid place-items-center w-8 h-8 rounded-lg bg-brand-50 text-brand-700 font-bold text-sm">4</span><p class="leading-relaxed text-slate-600"><strong class="text-slate-900">Kerjakan Kuis.</strong> Kuis terbuka setelah progres membaca 100%. Selama kuis, menu dikunci dan kuis hanya dapat dikerjakan satu kali, jadi kerjakan dengan jujur.</p></li>
+            <li class="flex gap-4"><span class="shrink-0 grid place-items-center w-8 h-8 rounded-lg bg-brand-50 text-brand-700 font-bold text-sm">5</span><p class="leading-relaxed text-slate-600"><strong class="text-slate-900">Kerjakan LKPD.</strong> Bentuk kelompok 4–5 orang, unduh lembar kerja melalui tautan Google Drive, lalu kumpulkan hasilnya.</p></li>
+          </ol>
+        </article>
+        <article class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8">
+          <p class="text-xs font-semibold uppercase tracking-wider text-brand-600">Tujuan Pembelajaran</p>
+          <h2 class="mt-1 text-2xl font-bold text-slate-900">Setelah belajar, kamu mampu:</h2>
+          <ol class="mt-5 space-y-4 text-sm">
+            <li class="flex gap-4"><span class="shrink-0 grid place-items-center w-8 h-8 rounded-lg bg-brand-600 text-white font-bold text-sm">1</span><p class="leading-relaxed text-slate-600">Melalui modul di dalam web, peserta didik kelas X SMK mampu mengidentifikasi jenis, fungsi, komponen listrik dasar serta membaca simbol skematik dengan benar.</p></li>
+            <li class="flex gap-4"><span class="shrink-0 grid place-items-center w-8 h-8 rounded-lg bg-brand-600 text-white font-bold text-sm">2</span><p class="leading-relaxed text-slate-600">Melalui fitur kuis dalam web, peserta didik mampu menunjukkan sikap jujur dalam mengerjakan soal evaluasi secara konsisten.</p></li>
+            <li class="flex gap-4"><span class="shrink-0 grid place-items-center w-8 h-8 rounded-lg bg-brand-600 text-white font-bold text-sm">3</span><p class="leading-relaxed text-slate-600">Melalui panduan video tutorial dalam web, peserta didik mampu mempraktikkan tata cara pembacaan skala alat ukur secara akurat.</p></li>
+            <li class="flex gap-4"><span class="shrink-0 grid place-items-center w-8 h-8 rounded-lg bg-brand-600 text-white font-bold text-sm">4</span><p class="leading-relaxed text-slate-600">Peserta didik mampu menganalisis permasalahan dan hasil perhitungan melalui fitur kalkulator Hukum Ohm dan kalkulator Resistor dengan tepat/secara akurat.</p></li>
+          </ol>
+        </article>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+        <div class="flex items-end justify-between gap-4 flex-wrap">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-brand-600">Peta Materi</p>
+            <h2 class="mt-1 text-2xl font-bold text-slate-900">Alur belajar KABEL-KU</h2>
+          </div>
+          <p id="moduleHint" class="text-sm text-slate-500"></p>
+        </div>
+        <div id="moduleGrid" class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ================= KOMPONEN ================= -->
+    <section data-page="komponen" class="page hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-brand-600">Materi 1</p>
+            <h2 class="mt-1 text-3xl font-bold text-slate-900">Komponen Elektronika</h2>
+            <p class="mt-2 text-slate-600 max-w-2xl">Kenali lima komponen dasar beserta jenis-jenisnya. Klik kartu untuk membaliknya, lalu tekan <strong class="font-semibold text-slate-800">Tandai Sudah Paham</strong> setelah kamu mengerti isinya.</p>
+          </div>
+          <div class="w-full lg:w-80 rounded-2xl bg-white border border-slate-200 p-4">
+            <div class="flex justify-between text-sm"><span class="font-semibold text-slate-800">Progres belajarmu</span><span class="font-bold text-brand-700" data-progress-text>0%</span></div>
+            <div class="mt-2 h-2.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-brand-600 rounded-full transition-all duration-500" data-progress-bar style="width:0%"></div></div>
+            <p class="mt-2 text-xs text-slate-500" data-progress-count></p>
+          </div>
+        </div>
+        <div id="komponenTabs" class="mt-8 flex gap-2 overflow-x-auto scroll-thin pb-2" role="tablist" aria-label="Pilih komponen"></div>
+        <div id="komponenPanel" class="mt-6"></div>
+      </div>
+    </section>
+
+    <!-- ================= RANGKAIAN LISTRIK ================= -->
+    <section data-page="rangkaian" class="page hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+        <p class="text-xs font-semibold uppercase tracking-wider text-brand-600">Materi 2</p>
+        <h2 class="mt-1 text-3xl font-bold text-slate-900">Rangkaian Listrik</h2>
+        <p class="mt-2 text-slate-600 max-w-2xl">Pahami hubungan tegangan, arus, dan hambatan melalui Hukum Ohm, lalu bandingkan karakteristik rangkaian seri, paralel, dan gabungan.</p>
+
+        <div class="mt-8 grid lg:grid-cols-2 gap-6">
+          <article class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8">
+            <h3 class="text-xl font-bold text-slate-900">Hukum Ohm</h3>
+            <p class="mt-3 leading-relaxed">Georg Simon Ohm menemukan bahwa <strong class="font-semibold text-slate-800">besar arus listrik (I) yang mengalir pada suatu penghantar berbanding lurus dengan tegangan (V) dan berbanding terbalik dengan hambatan (R)</strong>. Semakin besar tegangan, semakin besar arus. Semakin besar hambatan, semakin kecil arus.</p>
+            <div class="mt-6 grid sm:grid-cols-[180px_1fr] gap-6 items-center">
+              <div class="mx-auto w-44" aria-label="Segitiga Hukum Ohm">
+                <svg viewBox="0 0 180 160" class="w-full" aria-hidden="true">
+                  <path d="M90 8 L172 152 H8 Z" fill="#eef6ff" stroke="#1a5ff5" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M40 96 H140 M90 96 V152" stroke="#1a5ff5" stroke-width="2"/>
+                  <text x="90" y="74" text-anchor="middle" font-size="30" font-weight="800" fill="#134ae1" font-family="Plus Jakarta Sans">V</text>
+                  <text x="58" y="136" text-anchor="middle" font-size="26" font-weight="800" fill="#334155" font-family="Plus Jakarta Sans">I</text>
+                  <text x="122" y="136" text-anchor="middle" font-size="26" font-weight="800" fill="#334155" font-family="Plus Jakarta Sans">R</text>
+                </svg>
+              </div>
+              <ul class="space-y-3 text-sm">
+                <li class="rounded-xl bg-slate-50 border border-slate-200 p-3"><span class="font-bold text-brand-700">$V = I \times R$</span><span class="block text-slate-500 mt-0.5">Tegangan dalam Volt (V)</span></li>
+                <li class="rounded-xl bg-slate-50 border border-slate-200 p-3"><span class="font-bold text-brand-700">$I = \dfrac{V}{R}$</span><span class="block text-slate-500 mt-0.5">Arus dalam Ampere (A)</span></li>
+                <li class="rounded-xl bg-slate-50 border border-slate-200 p-3"><span class="font-bold text-brand-700">$R = \dfrac{V}{I}$</span><span class="block text-slate-500 mt-0.5">Hambatan dalam Ohm (Ω)</span></li>
+              </ul>
+            </div>
+            <p class="mt-6 text-sm text-slate-500">Tips segitiga: tutup besaran yang dicari. Jika V ditutup, tersisa I dan R yang berdampingan (dikali). Jika I atau R ditutup, tersisa V di atas yang lain (dibagi).</p>
+          </article>
+
+          <article class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8">
+            <div class="flex items-center justify-between gap-3">
+              <h3 class="text-xl font-bold text-slate-900">Kalkulator Hukum Ohm</h3>
+              <span class="text-xs font-semibold text-brand-700 bg-brand-50 border border-brand-100 rounded-full px-2.5 py-1">Interaktif</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-500">Pilih besaran yang ingin dicari, lalu isi dua nilai lainnya. Gunakan koma atau titik untuk desimal.</p>
+            <div id="ohmTargets" class="mt-5 grid grid-cols-3 gap-2 rounded-xl bg-slate-100 p-1" role="tablist" aria-label="Besaran yang dicari"></div>
+            <div id="ohmInputs" class="mt-5 grid sm:grid-cols-2 gap-4"></div>
+            <div id="ohmResult" class="mt-5" aria-live="polite"></div>
+          </article>
+        </div>
+
+        <h3 class="mt-12 text-xl font-bold text-slate-900">Jenis Rangkaian Listrik</h3>
+        <div class="mt-5 grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+          <article class="rounded-2xl bg-white border border-slate-200 overflow-hidden flex flex-col">
+            <div class="circuit-grid bg-brand-50/60 p-5 text-slate-700 h-48" data-schematic="seri" aria-label="Skema rangkaian seri"></div>
+            <div class="p-6 flex-1 flex flex-col">
+              <h4 class="text-lg font-bold text-slate-900">Rangkaian Seri</h4>
+              <p class="mt-2 text-sm leading-relaxed">Komponen disusun berderet dalam satu jalur sehingga arus yang mengalir melalui setiap komponen sama besar.</p>
+              <ul class="mt-4 space-y-2 text-sm">
+                <li class="flex gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>Arus sama di setiap titik: $I_t = I_1 = I_2 = I_3$</li>
+                <li class="flex gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>Tegangan terbagi: $V_t = V_1 + V_2 + V_3$</li>
+                <li class="flex gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>Jika satu komponen putus, seluruh rangkaian mati</li>
+              </ul>
+              <div class="mt-auto pt-5">
+                <div class="formula-box rounded-xl bg-slate-900 text-white px-4 py-3 text-sm">$R_t = R_1 + R_2 + R_3$</div>
+                <p class="mt-2 text-xs text-slate-500">Contoh: $10\,\Omega + 20\,\Omega + 30\,\Omega = 60\,\Omega$</p>
+              </div>
+            </div>
+          </article>
+          <article class="rounded-2xl bg-white border border-slate-200 overflow-hidden flex flex-col">
+            <div class="circuit-grid bg-brand-50/60 p-5 text-slate-700 h-48" data-schematic="paralel" aria-label="Skema rangkaian paralel"></div>
+            <div class="p-6 flex-1 flex flex-col">
+              <h4 class="text-lg font-bold text-slate-900">Rangkaian Paralel</h4>
+              <p class="mt-2 text-sm leading-relaxed">Komponen disusun bercabang sehingga setiap komponen mendapat tegangan yang sama dari sumber.</p>
+              <ul class="mt-4 space-y-2 text-sm">
+                <li class="flex gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>Tegangan sama: $V_t = V_1 = V_2 = V_3$</li>
+                <li class="flex gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>Arus terbagi: $I_t = I_1 + I_2 + I_3$</li>
+                <li class="flex gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>Satu cabang putus, cabang lain tetap menyala (instalasi rumah)</li>
+              </ul>
+              <div class="mt-auto pt-5">
+                <div class="formula-box rounded-xl bg-slate-900 text-white px-4 py-3 text-sm">$\dfrac{1}{R_t} = \dfrac{1}{R_1} + \dfrac{1}{R_2} + \dfrac{1}{R_3}$</div>
+                <p class="mt-2 text-xs text-slate-500">Contoh: tiga resistor $6\,\Omega$ paralel → $R_t = 2\,\Omega$</p>
+              </div>
+            </div>
+          </article>
+          <article class="rounded-2xl bg-white border border-slate-200 overflow-hidden flex flex-col md:col-span-2 xl:col-span-1">
+            <div class="circuit-grid bg-brand-50/60 p-5 text-slate-700 h-48" data-schematic="gabungan" aria-label="Skema rangkaian gabungan"></div>
+            <div class="p-6 flex-1 flex flex-col">
+              <h4 class="text-lg font-bold text-slate-900">Rangkaian Gabungan (Seri-Paralel)</h4>
+              <p class="mt-2 text-sm leading-relaxed">Perpaduan rangkaian seri dan paralel. Hitung bagian paralel terlebih dahulu, kemudian jumlahkan dengan bagian seri.</p>
+              <ul class="mt-4 space-y-2 text-sm">
+                <li class="flex gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>Langkah 1: $R_p = \dfrac{R_2 \times R_3}{R_2 + R_3}$</li>
+                <li class="flex gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>Langkah 2: $R_t = R_1 + R_p$</li>
+                <li class="flex gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>Langkah 3: $I_t = \dfrac{V}{R_t}$</li>
+              </ul>
+              <div class="mt-auto pt-5">
+                <div class="formula-box rounded-xl bg-slate-900 text-white px-4 py-3 text-sm">$R_t = R_1 + (R_2 \parallel R_3)$</div>
+                <p class="mt-2 text-xs text-slate-500">Contoh: $4\,\Omega + (6\,\Omega \parallel 3\,\Omega) = 4 + 2 = 6\,\Omega$</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PENGUKURAN ================= -->
+    <section data-page="pengukuran" class="page hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+        <p class="text-xs font-semibold uppercase tracking-wider text-brand-600">Materi 3</p>
+        <h2 class="mt-1 text-3xl font-bold text-slate-900">Pengukuran dengan Multimeter</h2>
+        <p class="mt-2 text-slate-600 max-w-2xl">Multimeter (AVO meter) adalah alat ukur untuk mengukur Arus (Ampere), Tegangan (Volt), dan Hambatan (Ohm). Kenali bagian-bagian multimeter analog sebelum mulai mengukur.</p>
+
+        <div class="mt-8 rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 grid lg:grid-cols-[320px_1fr] gap-8 items-start">
+          <figure class="mx-auto w-full max-w-[300px]">
+            <svg viewBox="0 0 300 420" class="w-full" role="img" aria-label="Diagram bagian-bagian multimeter analog">
+              <rect x="20" y="10" width="260" height="400" rx="28" fill="#1e293b"/>
+              <rect x="40" y="30" width="220" height="132" rx="12" fill="#ffffff"/>
+              <path d="M66.4 100.4 A130 130 0 0 1 233.6 100.4" fill="none" stroke="#0f172a" stroke-width="2"/>
+              <path d="M76.1 111.9 A115 115 0 0 1 223.9 111.9" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+              <path d="M89.6 127.1 A100 100 0 0 1 210.4 127.1" fill="none" stroke="#bcdcff" stroke-width="6"/>
+              <g stroke="#0f172a" stroke-width="1.5">
+                <path d="M66.4 100.4 l-3 -4"/><path d="M90.6 85.6 l-2 -4.5"/><path d="M118.3 74.6 l-1 -4.8"/><path d="M150 70 v-5"/><path d="M181.7 74.6 l1 -4.8"/><path d="M209.4 85.6 l2 -4.5"/><path d="M233.6 100.4 l3 -4"/>
+              </g>
+              <text x="150" y="58" text-anchor="middle" font-size="9" font-family="Plus Jakarta Sans" fill="#64748b">Ω  ·  DCV  ·  ACV</text>
+              <path d="M165.4 157.7 L197.9 68.4" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="150" cy="182" r="10" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+              <path d="M144 182 h12" stroke="#cbd5e1" stroke-width="2"/>
+              <circle cx="232" cy="212" r="16" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+              <path d="M232 200 v8" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/>
+              <text x="232" y="240" text-anchor="middle" font-size="8" fill="#cbd5e1" font-family="Plus Jakarta Sans">0Ω ADJ</text>
+              <circle cx="150" cy="292" r="58" fill="#334155" stroke="#475569" stroke-width="3"/>
+              <circle cx="150" cy="292" r="30" fill="#0f172a"/>
+              <rect x="146" y="256" width="8" height="40" rx="4" fill="#f8fafc" transform="rotate(-35 150 292)"/>
+              <g font-size="10" font-weight="700" font-family="Plus Jakarta Sans" fill="#e2e8f0" text-anchor="middle">
+                <text x="88" y="250">DCV</text><text x="212" y="250">ACV</text><text x="90" y="345">DCmA</text><text x="212" y="345">Ω</text><text x="150" y="226">OFF</text>
+              </g>
+              <circle cx="90" cy="382" r="12" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
+              <circle cx="210" cy="382" r="12" fill="#b91c1c" stroke="#fca5a5" stroke-width="2"/>
+              <text x="90" y="404" text-anchor="middle" font-size="9" fill="#cbd5e1" font-family="Plus Jakarta Sans">COM (−)</text>
+              <text x="210" y="404" text-anchor="middle" font-size="9" fill="#cbd5e1" font-family="Plus Jakarta Sans">+</text>
+              <g class="mm-hl-layer" fill="none" stroke-linecap="round" pointer-events="none">
+                <rect data-mm-hl="1" x="44" y="34" width="212" height="88" rx="10"/>
+                <path data-mm-hl="2" d="M165.4 157.7 L197.9 68.4" stroke-width="8"/>
+                <path data-mm-hl="3" d="M89.6 127.1 A100 100 0 0 1 210.4 127.1" stroke-width="12"/>
+                <circle data-mm-hl="4" cx="150" cy="182" r="15"/>
+                <circle data-mm-hl="5" cx="232" cy="212" r="21"/>
+                <circle data-mm-hl="6" cx="150" cy="292" r="64"/>
+                <path data-mm-hl="7" d="M73 382 a17 17 0 1 0 34 0 a17 17 0 1 0 -34 0 M193 382 a17 17 0 1 0 34 0 a17 17 0 1 0 -34 0"/>
+              </g>
+              <g font-size="11" font-weight="800" font-family="Plus Jakarta Sans" text-anchor="middle" dominant-baseline="central">
+                <g class="mm-marker" data-mm-part="1" role="button" tabindex="0" aria-pressed="false" aria-label="Sorot bagian 1: Papan Skala"><circle cx="56" cy="46" r="11"/><text x="56" y="46" fill="#fff">1</text></g>
+                <g class="mm-marker" data-mm-part="2" role="button" tabindex="0" aria-pressed="false" aria-label="Sorot bagian 2: Jarum Penunjuk"><circle cx="222" cy="62" r="11"/><text x="222" y="62" fill="#fff">2</text></g>
+                <g class="mm-marker" data-mm-part="3" role="button" tabindex="0" aria-pressed="false" aria-label="Sorot bagian 3: Cermin"><circle cx="80" cy="134" r="11"/><text x="80" y="134" fill="#fff">3</text></g>
+                <g class="mm-marker" data-mm-part="4" role="button" tabindex="0" aria-pressed="false" aria-label="Sorot bagian 4: Sekrup Pengatur Nol"><circle cx="124" cy="182" r="11"/><text x="124" y="182" fill="#fff">4</text></g>
+                <g class="mm-marker" data-mm-part="5" role="button" tabindex="0" aria-pressed="false" aria-label="Sorot bagian 5: Pengatur Nol Ohm"><circle cx="262" cy="190" r="11"/><text x="262" y="190" fill="#fff">5</text></g>
+                <g class="mm-marker" data-mm-part="6" role="button" tabindex="0" aria-pressed="false" aria-label="Sorot bagian 6: Saklar Pemilih"><circle cx="58" cy="292" r="11"/><text x="58" y="292" fill="#fff">6</text></g>
+                <g class="mm-marker" data-mm-part="7" role="button" tabindex="0" aria-pressed="false" aria-label="Sorot bagian 7: Terminal dan Probe"><circle cx="150" cy="382" r="11"/><text x="150" y="382" fill="#fff">7</text></g>
+              </g>
+            </svg>
+            <figcaption class="mt-3 text-center text-xs text-slate-500">Tekan nomor pada gambar atau pada daftar untuk menyorot bagiannya</figcaption>
+          </figure>
+          <div>
+            <h3 class="text-xl font-bold text-slate-900">Bagian-bagian Multimeter Analog</h3>
+            <ol class="mt-5 grid sm:grid-cols-2 gap-3 text-sm">
+              <li class="mm-item rounded-xl border border-slate-200 p-4" data-mm-part="1" role="button" tabindex="0" aria-pressed="false"><span class="mm-badge inline-grid place-items-center w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-bold">1</span><p class="mt-2 font-semibold text-slate-900">Papan Skala</p><p class="mt-1 text-slate-600">Berisi deret angka untuk Ohm (Ω), tegangan DCV/ACV, dan arus DCmA. Skala Ohm terbalik: 0 di kanan.</p></li>
+              <li class="mm-item rounded-xl border border-slate-200 p-4" data-mm-part="2" role="button" tabindex="0" aria-pressed="false"><span class="mm-badge inline-grid place-items-center w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-bold">2</span><p class="mt-2 font-semibold text-slate-900">Jarum Penunjuk</p><p class="mt-1 text-slate-600">Menunjukkan hasil pengukuran dengan bergerak di atas papan skala.</p></li>
+              <li class="mm-item rounded-xl border border-slate-200 p-4" data-mm-part="3" role="button" tabindex="0" aria-pressed="false"><span class="mm-badge inline-grid place-items-center w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-bold">3</span><p class="mt-2 font-semibold text-slate-900">Cermin</p><p class="mt-1 text-slate-600">Membantu membaca tegak lurus. Pembacaan benar jika bayangan jarum tertutup oleh jarumnya (menghindari kesalahan paralaks).</p></li>
+              <li class="mm-item rounded-xl border border-slate-200 p-4" data-mm-part="4" role="button" tabindex="0" aria-pressed="false"><span class="mm-badge inline-grid place-items-center w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-bold">4</span><p class="mt-2 font-semibold text-slate-900">Sekrup Pengatur Nol</p><p class="mt-1 text-slate-600">Zero adjust screw untuk mengembalikan jarum tepat di angka nol sebelah kiri saat tidak mengukur.</p></li>
+              <li class="mm-item rounded-xl border border-slate-200 p-4" data-mm-part="5" role="button" tabindex="0" aria-pressed="false"><span class="mm-badge inline-grid place-items-center w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-bold">5</span><p class="mt-2 font-semibold text-slate-900">Pengatur Nol Ohm (0Ω ADJ)</p><p class="mt-1 text-slate-600">Knob kalibrasi agar jarum tepat di 0 Ω saat kedua probe ditempelkan, sebelum mengukur hambatan.</p></li>
+              <li class="mm-item rounded-xl border border-slate-200 p-4" data-mm-part="6" role="button" tabindex="0" aria-pressed="false"><span class="mm-badge inline-grid place-items-center w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-bold">6</span><p class="mt-2 font-semibold text-slate-900">Saklar Pemilih (Selektor)</p><p class="mt-1 text-slate-600">Memilih fungsi dan batas ukur: DCV, ACV, DCmA, dan Ω (×1, ×10, ×1k, ×10k).</p></li>
+              <li class="mm-item rounded-xl border border-slate-200 p-4 sm:col-span-2" data-mm-part="7" role="button" tabindex="0" aria-pressed="false"><span class="mm-badge inline-grid place-items-center w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-bold">7</span><p class="mt-2 font-semibold text-slate-900">Terminal &amp; Probe</p><p class="mt-1 text-slate-600">Probe merah dipasang ke terminal (+) dan probe hitam ke terminal COM (−). Pastikan probe tidak retak dan terpasang kencang.</p></li>
+            </ol>
+          </div>
+        </div>
+
+        <h3 class="mt-12 text-xl font-bold text-slate-900">Video Pembelajaran</h3>
+        <div class="mt-5 grid lg:grid-cols-2 gap-6">
+          <article class="rounded-2xl bg-white border border-slate-200 overflow-hidden">
+            <div class="video-frame bg-slate-900">
+              <iframe src="https://www.youtube-nocookie.com/embed/7h5McYNQy98" title="Cara menggunakan multimeter analog" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="p-5"><p class="text-xs font-semibold uppercase tracking-wider text-brand-600">Video 1</p><h4 class="mt-1 font-bold text-slate-900">Multimeter Analog</h4><p class="mt-1 text-sm text-slate-600">Cara mengatur selektor, kalibrasi, dan membaca simpangan jarum.</p></div>
+          </article>
+          <article class="rounded-2xl bg-white border border-slate-200 overflow-hidden">
+            <div class="video-frame bg-slate-900">
+              <iframe src="https://www.youtube-nocookie.com/embed/XejiWogT52I" title="Cara menggunakan multimeter digital" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="p-5"><p class="text-xs font-semibold uppercase tracking-wider text-brand-600">Video 2</p><h4 class="mt-1 font-bold text-slate-900">Multimeter Digital</h4><p class="mt-1 text-sm text-slate-600">Cara memilih fungsi dan membaca nilai pada layar digital.</p></div>
+          </article>
+        </div>
+
+        <h3 class="mt-12 text-xl font-bold text-slate-900">Ringkasan Langkah Pembacaan Skala</h3>
+        <div class="mt-5 grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+          <article class="rounded-2xl bg-white border border-slate-200 p-6">
+            <h4 class="font-bold text-slate-900">Tegangan &amp; Arus (DCV, ACV, DCmA)</h4>
+            <ol class="mt-4 space-y-3 text-sm list-decimal pl-5 marker:font-bold marker:text-brand-600">
+              <li>Putar selektor ke batas ukur yang <strong>lebih besar</strong> dari nilai perkiraan.</li>
+              <li>Pilih deret skala yang angka maksimumnya sama atau kelipatan batas ukur (10, 50, 250).</li>
+              <li>Baca jarum tegak lurus dengan cermin.</li>
+              <li>Hitung: <span class="text-brand-700">$\text{Hasil} = \dfrac{\text{Angka jarum}}{\text{Skala maks}} \times \text{Batas ukur}$</span></li>
+            </ol>
+            <p class="mt-4 rounded-xl bg-brand-50 border border-brand-100 p-3 text-sm text-brand-900">Contoh: batas ukur 10 V, skala maks 50, jarum di angka 45 → $\dfrac{45}{50} \times 10 = $ <strong>$9\,\text{V}$</strong></p>
+          </article>
+          <article class="rounded-2xl bg-white border border-slate-200 p-6">
+            <h4 class="font-bold text-slate-900">Hambatan (Ohm)</h4>
+            <ol class="mt-4 space-y-3 text-sm list-decimal pl-5 marker:font-bold marker:text-brand-600">
+              <li>Pastikan komponen <strong>tidak bertegangan</strong> dan lepas dari rangkaian.</li>
+              <li>Putar selektor ke Ω (×1, ×10, ×100, ×1k) sesuai perkiraan nilai.</li>
+              <li>Tempelkan kedua probe, putar 0Ω ADJ hingga jarum tepat di 0.</li>
+              <li>Hitung: <span class="text-brand-700">$\text{Hasil} = \text{Angka jarum} \times \text{Faktor pengali}$</span></li>
+            </ol>
+            <p class="mt-4 rounded-xl bg-brand-50 border border-brand-100 p-3 text-sm text-brand-900">Contoh: jarum di angka 22, selektor ×100 → $22 \times 100 = $ <strong>$2.200\,\Omega\ (2{,}2\,\text{k}\Omega)$</strong></p>
+          </article>
+          <article class="rounded-2xl bg-white border border-slate-200 p-6 md:col-span-2 xl:col-span-1">
+            <h4 class="font-bold text-slate-900">Multimeter Digital</h4>
+            <ol class="mt-4 space-y-3 text-sm list-decimal pl-5 marker:font-bold marker:text-brand-600">
+              <li>Pilih fungsi (V⎓, V~, A, Ω) dan rentang ukur, atau gunakan mode auto-range.</li>
+              <li>Hubungkan probe merah ke terminal V/Ω/mA dan hitam ke COM.</li>
+              <li>Baca angka di layar beserta awalan satuannya: m (mili), k (kilo), M (mega).</li>
+              <li>Tanda minus (−) berarti polaritas probe terbalik; tulisan OL berarti melebihi batas ukur.</li>
+            </ol>
+            <p class="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-3 text-sm">Setelah selesai, kembalikan selektor ke posisi OFF agar baterai awet.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= K3 ================= -->
+    <section data-page="k3" class="page hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+        <p class="text-xs font-semibold uppercase tracking-wider text-brand-600">Materi 4</p>
+        <h2 class="mt-1 text-3xl font-bold text-slate-900">Keselamatan &amp; Kesehatan Kerja (K3)</h2>
+        <p class="mt-2 text-slate-600 max-w-2xl">K3 bertujuan mencegah kecelakaan kerja, melindungi diri sendiri dan orang lain, serta menjaga peralatan bengkel tetap aman digunakan.</p>
+        <div class="mt-8 grid md:grid-cols-2 gap-6">
+          <article class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 border-t-4 border-t-brand-600">
+            <p class="text-xs font-semibold uppercase tracking-wider text-brand-600">01</p>
+            <h3 class="mt-1 text-lg font-bold text-slate-900">SOP K3 Bengkel Elektronika</h3>
+            <ul class="mt-4 space-y-2.5 text-sm">
+              <li class="flex gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>Masuk bengkel hanya dengan izin guru dan mengisi daftar hadir serta peminjaman alat.</li>
+              <li class="flex gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>Baca jobsheet/LKPD sampai selesai sebelum mulai bekerja.</li>
+              <li class="flex gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>Matikan sumber listrik sebelum merakit, mengubah, atau memperbaiki rangkaian.</li>
+              <li class="flex gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>Minta guru memeriksa rangkaian sebelum dihubungkan ke sumber tegangan.</li>
+              <li class="flex gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>Setelah selesai, matikan alat, rapikan meja, dan kembalikan alat ke tempatnya.</li>
+              <li class="flex gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>Laporkan setiap kecelakaan kerja kepada guru, sekecil apa pun.</li>
+            </ul>
+          </article>
+          <article class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 border-t-4 border-t-sky-500">
+            <p class="text-xs font-semibold uppercase tracking-wider text-sky-600">02</p>
+            <h3 class="mt-1 text-lg font-bold text-slate-900">Alat Pelindung Diri (APD)</h3>
+            <ul class="mt-4 space-y-2.5 text-sm">
+              <li class="flex gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span><strong class="text-slate-800">Wearpack / jas praktik</strong> — melindungi tubuh dan pakaian dari percikan timah.</span></li>
+              <li class="flex gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span><strong class="text-slate-800">Sepatu safety bersol karet</strong> — isolator agar arus tidak mengalir ke tanah melalui tubuh.</span></li>
+              <li class="flex gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span><strong class="text-slate-800">Kacamata pelindung</strong> — saat memotong kaki komponen dan menyolder.</span></li>
+              <li class="flex gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span><strong class="text-slate-800">Sarung tangan isolasi</strong> — saat bekerja dekat tegangan jala-jala 220 V.</span></li>
+              <li class="flex gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span><strong class="text-slate-800">Masker / penghisap asap</strong> — mengurangi hirupan asap flux solder.</span></li>
+              <li class="flex gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span><strong class="text-slate-800">Rambut panjang diikat</strong> dan lepas perhiasan logam seperti cincin dan gelang.</span></li>
+            </ul>
+          </article>
+          <article class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 border-t-4 border-t-amber-500">
+            <p class="text-xs font-semibold uppercase tracking-wider text-amber-600">03</p>
+            <h3 class="mt-1 text-lg font-bold text-slate-900">Aturan Keselamatan Kerja</h3>
+            <ul class="mt-4 space-y-2.5 text-sm">
+              <li class="flex gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>Dilarang makan, minum, dan bercanda di area kerja.</li>
+              <li class="flex gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>Pastikan tangan dan meja kerja dalam keadaan kering.</li>
+              <li class="flex gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>Letakkan solder panas selalu di dudukannya; jangan menyentuh ujung solder.</li>
+              <li class="flex gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>Cabut steker dengan memegang kepala steker, bukan menarik kabelnya.</li>
+              <li class="flex gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>Jangan membebani satu stop kontak dengan terlalu banyak alat.</li>
+              <li class="flex gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>Ketahui letak MCB utama, APAR, dan kotak P3K di bengkel.</li>
+            </ul>
+          </article>
+          <article class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 border-t-4 border-t-emerald-500">
+            <p class="text-xs font-semibold uppercase tracking-wider text-emerald-600">04</p>
+            <h3 class="mt-1 text-lg font-bold text-slate-900">Pengecekan Alat Bengkel</h3>
+            <ul class="mt-4 space-y-2.5 text-sm">
+              <li class="flex gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>Kabel power tidak terkelupas, steker dan stop kontak terpasang kencang.</li>
+              <li class="flex gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>Solder: ujung (mata solder) bersih dan dudukan stabil.</li>
+              <li class="flex gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>Multimeter: baterai baik, probe tidak retak, selektor di posisi yang benar.</li>
+              <li class="flex gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>Power supply: putar pengatur tegangan ke 0 V sebelum dinyalakan.</li>
+              <li class="flex gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>Obeng dan tang memiliki gagang berisolasi yang utuh.</li>
+              <li class="flex gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>Alat rusak segera dilaporkan dan diberi label “RUSAK – JANGAN DIPAKAI”.</li>
+            </ul>
+          </article>
+        </div>
+        <article class="mt-6 rounded-2xl bg-rose-50 border border-rose-200 p-6 sm:p-7">
+          <h3 class="text-lg font-bold text-rose-900">Jika Terjadi Sengatan Listrik</h3>
+          <ol class="mt-3 grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm text-rose-900">
+            <li class="rounded-xl bg-white/70 border border-rose-100 p-3"><strong class="block">1. Putus sumber</strong>Matikan MCB atau cabut steker secepatnya.</li>
+            <li class="rounded-xl bg-white/70 border border-rose-100 p-3"><strong class="block">2. Jangan sentuh langsung</strong>Pisahkan korban dengan benda isolator kering (kayu, plastik).</li>
+            <li class="rounded-xl bg-white/70 border border-rose-100 p-3"><strong class="block">3. Panggil bantuan</strong>Segera laporkan kepada guru atau petugas UKS.</li>
+            <li class="rounded-xl bg-white/70 border border-rose-100 p-3"><strong class="block">4. Pertolongan pertama</strong>Baringkan korban dan periksa napas sambil menunggu bantuan.</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= KUIS ================= -->
+    <section data-page="kuis" class="page hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10" id="quizRoot"></div>
+    </section>
+
+    <!-- ================= LKPD ================= -->
+    <section data-page="lkpd" class="page hidden">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+        <p class="text-xs font-semibold uppercase tracking-wider text-brand-600">Tugas Kelompok</p>
+        <h2 class="mt-1 text-3xl font-bold text-slate-900">Lembar Kerja Peserta Didik (LKPD)</h2>
+        <p class="mt-2 text-slate-600 max-w-2xl">Kerjakan LKPD secara berkelompok untuk menerapkan materi komponen, rangkaian, dan pengukuran secara langsung di bengkel.</p>
+
+        <div class="mt-8 grid sm:grid-cols-3 gap-4">
+          <div class="rounded-2xl bg-white border border-slate-200 p-5"><p class="text-xs text-slate-500">Kegiatan</p><p class="mt-1 font-bold text-slate-900">Identifikasi Komponen &amp; Pengukuran</p></div>
+          <div class="rounded-2xl bg-white border border-slate-200 p-5"><p class="text-xs text-slate-500">Anggota Kelompok</p><p class="mt-1 font-bold text-slate-900">4 – 5 orang</p></div>
+          <div class="rounded-2xl bg-white border border-slate-200 p-5"><p class="text-xs text-slate-500">Alokasi Waktu</p><p class="mt-1 font-bold text-slate-900">2 × 45 menit</p></div>
+        </div>
+
+        <div class="mt-6 grid lg:grid-cols-[1.4fr_1fr] gap-6">
+          <article class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8">
+            <h3 class="text-lg font-bold text-slate-900">Instruksi Pengerjaan</h3>
+            <ol class="mt-5 space-y-4">
+              <li class="flex gap-4"><span class="shrink-0 grid place-items-center w-8 h-8 rounded-lg bg-brand-50 text-brand-700 font-bold text-sm">1</span><p class="text-sm leading-relaxed">Bentuk kelompok beranggotakan <strong>4–5 orang</strong>, lalu bagi peran sesuai tabel di samping.</p></li>
+              <li class="flex gap-4"><span class="shrink-0 grid place-items-center w-8 h-8 rounded-lg bg-brand-50 text-brand-700 font-bold text-sm">2</span><p class="text-sm leading-relaxed">Buka folder Google Drive LKPD, unduh lembar kerja, dan tuliskan nama seluruh anggota.</p></li>
+              <li class="flex gap-4"><span class="shrink-0 grid place-items-center w-8 h-8 rounded-lg bg-brand-50 text-brand-700 font-bold text-sm">3</span><p class="text-sm leading-relaxed">Siapkan alat dan bahan: multimeter, resistor berbagai nilai, kapasitor, dioda, LED, breadboard, kabel jumper, dan baterai 9 V.</p></li>
+              <li class="flex gap-4"><span class="shrink-0 grid place-items-center w-8 h-8 rounded-lg bg-brand-50 text-brand-700 font-bold text-sm">4</span><p class="text-sm leading-relaxed">Baca kode warna minimal 5 resistor, lalu bandingkan dengan hasil pengukuran multimeter.</p></li>
+              <li class="flex gap-4"><span class="shrink-0 grid place-items-center w-8 h-8 rounded-lg bg-brand-50 text-brand-700 font-bold text-sm">5</span><p class="text-sm leading-relaxed">Rakit rangkaian seri dan paralel sederhana di breadboard, kemudian ukur tegangan dan arusnya.</p></li>
+              <li class="flex gap-4"><span class="shrink-0 grid place-items-center w-8 h-8 rounded-lg bg-brand-50 text-brand-700 font-bold text-sm">6</span><p class="text-sm leading-relaxed">Diskusikan hasilnya, isi tabel pengamatan, dan jawab pertanyaan analisis pada LKPD.</p></li>
+              <li class="flex gap-4"><span class="shrink-0 grid place-items-center w-8 h-8 rounded-lg bg-brand-50 text-brand-700 font-bold text-sm">7</span><p class="text-sm leading-relaxed">Kumpulkan hasil LKPD kelompok ke folder pengumpulan Google Drive (tombol <strong>Kumpulkan LKPD</strong> di samping), lalu presentasikan hasil kerja kelompok.</p></li>
+            </ol>
+            <p class="mt-6 rounded-xl bg-amber-50 border border-amber-200 p-3 text-sm text-amber-900">Selalu terapkan SOP K3: matikan sumber tegangan saat merakit dan minta guru memeriksa rangkaian sebelum dinyalakan.</p>
+          </article>
+          <div class="space-y-6">
+            <article class="rounded-2xl bg-white border border-slate-200 p-6">
+              <h3 class="text-lg font-bold text-slate-900">Pembagian Peran</h3>
+              <dl class="mt-4 divide-y divide-slate-100 text-sm">
+                <div class="py-2.5 flex justify-between gap-4"><dt class="font-semibold text-slate-800">Ketua</dt><dd class="text-right text-slate-600">Mengatur jalannya kerja kelompok</dd></div>
+                <div class="py-2.5 flex justify-between gap-4"><dt class="font-semibold text-slate-800">Perakit</dt><dd class="text-right text-slate-600">Merakit rangkaian di breadboard</dd></div>
+                <div class="py-2.5 flex justify-between gap-4"><dt class="font-semibold text-slate-800">Pengukur</dt><dd class="text-right text-slate-600">Mengoperasikan multimeter</dd></div>
+                <div class="py-2.5 flex justify-between gap-4"><dt class="font-semibold text-slate-800">Pencatat</dt><dd class="text-right text-slate-600">Mengisi tabel pengamatan</dd></div>
+                <div class="py-2.5 flex justify-between gap-4"><dt class="font-semibold text-slate-800">Penyaji</dt><dd class="text-right text-slate-600">Mempresentasikan hasil</dd></div>
+              </dl>
+            </article>
+            <article class="rounded-2xl bg-white border border-brand-200 p-6">
+              <h3 class="text-lg font-bold text-slate-900">Kumpulkan LKPD</h3>
+              <p class="mt-1 text-sm text-slate-600">Setelah selesai, unggah hasil LKPD kelompokmu ke folder pengumpulan. Beri nama file: <strong>Kelas_Kelompok</strong>.</p>
+              <a href="https://drive.google.com/drive/folders/1FMfnEQC6Y5Lxubfvj_EhzpVU28ekWRp9?usp=drive_link" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 text-white font-semibold px-4 py-3 hover:bg-brand-700 transition">
+                Kumpulkan LKPD di Google Drive
+                <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>
+              </a>
+            </article>
+            <article class="rounded-2xl bg-brand-600 text-white p-6">
+              <h3 class="text-lg font-bold">Unduh LKPD</h3>
+              <p class="mt-1 text-sm text-brand-100">Semua lembar kerja tersedia di folder Google Drive kelas.</p>
+              <a href="https://drive.google.com/drive/folders/1_vmzkiAylfiIIkAOJPH77pAnI69KjZAv?usp=sharing" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white text-brand-700 font-semibold px-4 py-3 hover:bg-brand-50 transition">
+                Buka Folder LKPD di Google Drive
+                <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= AKSES GURU ================= -->
+    <section data-page="guru" class="page hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10" id="guruRoot"></div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between text-sm text-slate-500">
+      <p><strong class="text-slate-700">KABEL-KU</strong> — Media Pembelajaran Dasar-Dasar Elektronika Kelas X SMK</p>
+      <p>&copy; <span id="year"></span> Teknik Elektronika</p>
+    </div>
+  </footer>
+
+  <!-- Modal konfirmasi -->
+  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="absolute inset-0 bg-slate-900/50" data-modal-dismiss></div>
+    <div class="relative w-full max-w-md rounded-2xl bg-white shadow-xl p-6">
+      <h3 id="modalTitle" class="text-lg font-bold text-slate-900"></h3>
+      <div id="modalBody" class="mt-2 text-sm text-slate-600 leading-relaxed"></div>
+      <div class="mt-6 flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
+        <button id="modalCancel" type="button" class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Batal</button>
+        <button id="modalConfirm" type="button" class="rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toasts" class="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-4 z-50 flex flex-col gap-2 items-stretch sm:items-end" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/chatbot.js"></script>
+  <script>
+    /* Render LaTeX ($...$ dan $$...$$) pada konten statis dan konten dinamis (kartu, kalkulator, kuis) */
+    (function () {
+      var opts = {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\(', right: '\\)', display: false },
+          { left: '\\[', right: '\\]', display: true }
+        ],
+        throwOnError: false,
+        ignoredTags: ['script', 'style', 'textarea', 'pre', 'code', 'input', 'annotation']
+      };
+      var root = document.getElementById('app'), timer = null, busy = false;
+      function render() {
+        if (!window.renderMathInElement || busy) return;
+        busy = true;
+        try { renderMathInElement(document.body, opts); } catch (e) { console.warn('KaTeX:', e); }
+        busy = false;
+      }
+      function schedule() { render(); }
+      window.addEventListener('load', render);
+      if (window.MutationObserver) {
+        new MutationObserver(function () { if (!busy) schedule(); })
+          .observe(document.body, { childList: true, subtree: true, characterData: true });
+      }
+    })();
+  </script>
+</body>
+</html>
