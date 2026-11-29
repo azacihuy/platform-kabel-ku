@@ -1,10 +1,9 @@
-/* KABEL-KU — Backend chatbot (Netlify Function - Google Gemini)
+/* KABEL-KU — Backend chatbot (Netlify Function - Google Gemini + Auto-Fallback)
    Endpoint : POST /.netlify/functions/chat   body: { messages: [{role, content}, ...] }
    Env vars : GEMINI_API_KEY (wajib), GEMINI_MODEL (opsional), ALLOWED_ORIGIN (opsional)
    API key hanya dibaca di sini (server); tidak pernah dikirim ke browser. */
 const MATERI = require('./materi.js');
 
-const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 const MAX_MSGS = 10, MAX_CHARS = 800;
 const hits = new Map(); // pembatas laju sederhana per IP (best effort)
 
@@ -68,27 +67,37 @@ exports.handler = async (event) => {
     }
   }
 
+  // Daftar model berurutan: model pilihan env var -> cadangan otomatis
+  const models = [
+    process.env.GEMINI_MODEL,
+    'gemini-2.5-flash',
+    'gemini-2.0-flash',
+    'gemini-2.0-flash-lite',
+  ].filter((v, i, arr) => v && arr.indexOf(v) === i);
+
   try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': apiKey,
-      },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM }] },
-        contents,
-        generationConfig: { maxOutputTokens: 900 },
-      }),
-    });
-    if (!res.ok) {
-      console.error('Gemini API', res.status, (await res.text()).slice(0, 300));
-      return reply(502, { error: 'Asisten sedang tidak dapat dihubungi. Coba lagi nanti.' }, cors);
+    for (const modelName of models) {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey,
+        },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: SYSTEM }] },
+          contents,
+          generationConfig: { maxOutputTokens: 900 },
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const parts = data?.candidates?.[0]?.content?.parts || [];
+        const text = parts.map((p) => p.text || '').join('\n').trim();
+        return reply(200, { reply: text || 'Maaf, aku belum bisa menjawab itu.' }, cors);
+      }
+      console.error('Gemini API', modelName, res.status, (await res.text()).slice(0, 300));
     }
-    const data = await res.json();
-    const parts = data?.candidates?.[0]?.content?.parts || [];
-    const text = parts.map((p) => p.text || '').join('\n').trim();
-    return reply(200, { reply: text || 'Maaf, aku belum bisa menjawab itu.' }, cors);
+    return reply(502, { error: 'Asisten sedang tidak dapat dihubungi. Coba lagi nanti.' }, cors);
   } catch (e) {
     console.error('chat error', e);
     return reply(500, { error: 'Terjadi kesalahan pada server.' }, cors);
